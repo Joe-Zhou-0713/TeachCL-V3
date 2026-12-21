@@ -1,0 +1,25 @@
+# Adaptive feedback decision rules
+
+The platform applies these rules deterministically in pattern_detector.py, using each valid segment's final code.
+
+N = count of valid teacher segments, excluding coordination, greetings and unresolved codes.
+p(code) = count of segments assigned that final code / N × 100%.
+T = p(S4) + p(S5).
+G1 = p(S1).
+G2 = p(S2a).
+G3 = p(S2b) + p(S2c) + p(S3).
+
+Use unrounded proportions, read from top to bottom and stop at the first match.
+
+1. N ≤ 5: P0 Insufficient interaction. No percentage chart.
+2. S5 > 30% AND S4 < 10%: P1 Critical examination with limited integration.
+3. S4 > 30% AND S5 < 10%: P2 Integration with limited critical examination.
+4. T ≥ 40%: P3 Consolidate substantive engagement.
+5. G3 > 30%: P4 Feedback, clarification or acceptance.
+6. G2 > 30%: P5 Generation requests.
+7. G1 > 30%: P6 Externalization.
+8. Otherwise: P7 Mixed interaction. Select the largest group, breaking ties in the order G3, G2, G1. Use the corresponding P4, P5 or P6 support goal.
+
+N = 5 stops; N = 6 allows targeted feedback. Exactly 30% does not meet the >30% condition; exactly 10% does not meet the <10% condition. Exactly 40% meets the T condition only after P1 and P2 have been excluded.
+
+Store counts, percentages, T, G1/G2/G3, ordered conditions checked, pattern and p7_group in the research log. Use all valid segments as the denominator.

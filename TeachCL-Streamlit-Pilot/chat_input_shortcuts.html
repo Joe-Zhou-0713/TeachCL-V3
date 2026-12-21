@@ -1,0 +1,37 @@
+<script>
+(() => {
+    if (window.teachclAltEnterInstalled) return;
+    window.teachclAltEnterInstalled = true;
+
+    document.addEventListener("keydown", (event) => {
+        const input = event.target;
+        if (
+            event.key !== "Enter" ||
+            !event.altKey ||
+            event.ctrlKey ||
+            event.metaKey ||
+            event.isComposing ||
+            !(input instanceof HTMLTextAreaElement) ||
+            !input.closest('[data-testid="stChatInput"]')
+        ) return;
+
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        const start = input.selectionStart;
+        const end = input.selectionEnd;
+        const value = input.value.slice(0, start) + "\n" + input.value.slice(end);
+        if (input.maxLength >= 0 && value.length > input.maxLength) return;
+
+        // Use the native setter so the controlled Streamlit textarea detects the change.
+        const setValue = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set;
+        setValue.call(input, value);
+        input.setSelectionRange(start + 1, start + 1);
+        input.dispatchEvent(new InputEvent("input", {
+            bubbles: true,
+            inputType: "insertLineBreak",
+            data: null
+        }));
+    }, true);
+})();
+</script>
